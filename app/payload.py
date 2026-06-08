@@ -34,6 +34,12 @@ def build_start_agent_payload(
             "asr": deepcopy(settings.convoai_asr_config),
             "llm": settings.convoai_llm_config,
             "tts": settings.convoai_tts_config,
+            "parameters": {
+                "enable_dump": True,
+                "dump_params": {
+                    "enable_tts": True,
+                },
+            },
         },
     }
     if request.enable_avatar:

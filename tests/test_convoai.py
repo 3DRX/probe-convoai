@@ -157,6 +157,10 @@ def test_start_agent_payload_contains_spatius_avatar(settings) -> None:
     assert properties["agent_rtc_uid"] == "67890"
     assert properties["remote_rtc_uids"] == ["12345", "22222"]
     assert properties["enable_string_uid"] is False
+    assert properties["parameters"] == {
+        "enable_dump": True,
+        "dump_params": {"enable_tts": True},
+    }
     assert properties["avatar"] == {
         "enable": True,
         "vendor": "spatius",
@@ -193,6 +197,10 @@ def test_start_agent_payload_can_omit_avatar(settings) -> None:
     assert properties["token"] == "agent-token"
     assert properties["agent_rtc_uid"] == "67890"
     assert properties["remote_rtc_uids"] == ["12345"]
+    assert properties["parameters"] == {
+        "enable_dump": True,
+        "dump_params": {"enable_tts": True},
+    }
     assert "avatar" not in properties
 
 

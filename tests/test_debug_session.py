@@ -98,6 +98,10 @@ async def test_debug_session_start_generates_frontend_and_worker_tokens(settings
     token, payload = convoai_client.start_calls[0]
     assert token == "token:room-a:67890"
     assert payload["properties"]["token"] == "token:room-a:67890"
+    assert payload["properties"]["parameters"] == {
+        "enable_dump": True,
+        "dump_params": {"enable_tts": True},
+    }
     assert payload["properties"]["avatar"]["params"]["agora_uid"] == "77777"
     assert payload["properties"]["avatar"]["params"]["agora_token"] == "token:room-a:77777"
 
