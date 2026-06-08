@@ -1,0 +1,54 @@
+[asr]
+language = "zh-CN"
+vendor = "tencent"
+
+[asr.params]
+key = "${TENCENT_ASR_KEY}"
+app_id = "${TENCENT_APP_ID}"
+secret = "${TENCENT_ASR_SECRET}"
+engine_model_type = "16k_zh"
+# Optional Tencent ASR request/session identifier. The CLI passes this through
+# only when explicitly configured.
+# voice_id = "probe-convoai-dev"
+
+[llm]
+vendor = "bytedance"
+url = "https://ark.cn-beijing.volces.com/api/v3/chat/completions"
+api_key = "${LLM_API_KEY}"
+
+[llm.params]
+model = "doubao-1-5-lite-32k-250115"
+
+[tts]
+vendor = "minimax"
+
+[tts.params]
+key = "${MINIMAX_TTS_KEY}"
+group_id = "${MINIMAX_TTS_GROUP_ID}"
+model = "speech-01-turbo"
+language_boost = "auto"
+
+[tts.params.voice_setting]
+voice_id = "${MINIMAX_TTS_VOICE_ID}"
+speed = 1.0
+vol = 1.0
+pitch = 0
+# emotion = "happy"
+latex_read = false
+english_normalization = true
+
+[tts.params.audio_setting]
+sample_rate = 16000
+
+[avatar]
+vendor = "spatius"
+
+[avatar.params]
+spatius_api_key = "${SPATIUS_API_KEY}"
+spatius_app_id = "${SPATIUS_APP_ID}"
+spatius_avatar_id = "${SPATIUS_AVATAR_ID}"
+agora_uid = ""
+agora_token = ""
+region = "cn-beijing"
+sample_rate = 24000
+session_expire_minutes = 30

@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.uv-cache/
+.venv/
+.env
+.probe-convoai/
+config/convoai.toml
+dist/
+build/
+*.egg-info/
